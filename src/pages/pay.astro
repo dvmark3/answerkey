@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Edit these.
+const amount = "₱500";
+const gcashName = "MA*K RY*N Z.";
+const gcashNumber = "0905 307 6455";
+const qrImage = "/qr.JPG"; // replace public/gcash-qr.svg with your real QR (same name, or change this path)
+---
+
+<Base title="Pay with GCash">
+  <main>
+    <h1>Pay {amount} to unlock the answers.</h1>
+    <p class="lead">
+      Scan the QR code with GCash, then send your payment screenshot so the
+      answer key can be opened.
+    </p>
+
+    <img src={qrImage} alt="GCash QR code" width="240" height="240" />
+
+    <dl>
+      <div>
+        <dt>Name</dt>
+        <dd>{gcashName}</dd>
+      </div>
+      <div>
+        <dt>Number</dt>
+        <dd>{gcashNumber}</dd>
+      </div>
+    </dl>
+
+    <a class="back" href="/">
+      Back
+    </a>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 3rem;
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 0.75rem;
+    font: 500 clamp(1.7rem, 5vw, 2.2rem)/1.2 var(--serif);
+  }
+  .lead {
+    margin: 0 0 2rem;
+    color: var(--muted);
+  }
+  img {
+    display: block;
+    margin: 0 auto 2rem;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  dl {
+    margin: 0 0 2rem;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .back {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
